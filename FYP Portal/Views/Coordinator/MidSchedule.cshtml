@@ -1,0 +1,82 @@
+﻿@model List<FYP_Portal.Models.EvaluatorsList>
+@{
+    ViewBag.Title = "MidSchedule";
+    Layout = "~/Views/Shared/_LayoutCoordinator.cshtml";
+}
+
+@{
+    FYP_Portal.App_Start.LearningContext db = new FYP_Portal.App_Start.LearningContext();
+    var employee = db.Users.Where(x => x.RoleID == 2).ToList();
+    ViewBag.tblUser = new SelectList(employee, "UserId", "FullName");
+
+}
+
+<div class="page-head">
+    <h2>FYP Evaluator Schedule</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Schedule</a></li>
+        <li class="active">MID</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="block-flat">
+            <div class="header">
+                <h3>Create FYP Mid Schedule</h3>
+            </div>
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="content">
+                @if (ViewBag.tblUser != null)
+                {
+                    <div class="form-group">
+                        <label> Select Supervisor to Show Group List</label>
+                        @Html.DropDownList("Select", ViewBag.tblUser as SelectList, "--Select Supervisor--", htmlAttributes: new { @id = "dropdown", @class = "form-control" })
+                    </div>
+                }
+            </div>
+            <div id="schduleContent" hidden>
+                <div class="header">
+                    <h3>Please Fill All Records</h3>
+                </div>
+                <div class="content" id="partialData">
+
+                </div>
+                <br />
+                <button class="btn btn-primary" type="submit">Submit Details</button>
+                <button class="btn btn-default">@Html.ActionLink("Back to List", "Index")</button>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+
+            $("#dropdown").change(function () {
+
+                var rowValue = $("#dropdown option:selected").val();
+
+                $.ajax({
+                    type: "GET",
+                    url: '/Coordinator/_MidSchedule',
+                    data: { id: rowValue },
+                    success: function (data) {
+                        $("#schduleContent").show();
+                        $("#partialData").html(data);
+                    },
+                    error: function () {
+                        alert('Something Went Wrong, Try Later');
+                    }
+                });
+            });
+
+        });
+    </script>
+}

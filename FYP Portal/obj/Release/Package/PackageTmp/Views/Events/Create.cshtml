@@ -1,0 +1,104 @@
+﻿@model TutorialCS.Models.Events
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content-header">
+    <h1>
+        Add New Event
+    </h1>
+</section>
+<section class="content">
+
+    @using (Html.BeginForm("Create", "Events", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-success">
+                    <div class="box-header with-border">
+                        <h2 class="box-title">Event Details</h2>
+                    </div>
+
+                    <!-- Left Input -->
+                    <div class="box-body has-success">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            <label>Event Name</label>
+                                @Html.EditorFor(model => model.EventName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.EventName, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="form-group">
+                            <label>Prize</label>
+                            @Html.EditorFor(model => model.Prize, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Prize, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Contact Info</label>
+                            @Html.EditorFor(model => model.PhoneNo, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.PhoneNo, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="form-group">
+                            <label>Start Date</label>
+                                @Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "form-control" , id="datepicker" } })
+                                @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>End Date</label>
+                                @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "form-control", id = "datepicker1" } })
+                                @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                                @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Event Cover Photo</label>
+                                <input type="file" name="file" class="form-control" accept="image/*" required>
+                                @Html.ValidationMessageFor(model => model.EventCover, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="box-footer">
+
+                        <div class="col-md-offset-2 col-md-2">
+                            <input type="submit" value="Create" class="btn btn-success btn-block" />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-block">@Html.ActionLink("Back to List", "Index")</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+    <!-- bootstrap datepicker -->
+    <link rel="stylesheet" href="/bower_components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css">
+    @section Scripts{
+    <!-- bootstrap datepicker -->
+    <script src="/bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
+
+        <script>
+    $(document).ready(function () {
+
+    $('#datepicker').datepicker({
+    autoclose: true
+    })
+    $('#datepicker1').datepicker({
+        autoclose: true
+    })
+    });
+    </script>
+    }
+        
+</section>

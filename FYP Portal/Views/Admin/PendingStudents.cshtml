@@ -1,0 +1,147 @@
+﻿@model IEnumerable<FYP_Portal.Models.Student>
+
+@{
+    ViewBag.Title = "PendingStudents";
+    Layout = "~/Views/Shared/_LayoutAdministrator.cshtml";
+}
+<div class="page-head">
+    <h2>Students List</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Students</a></li>
+        <li class="active">Registered</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="block-flat">
+                <div class="header">
+                    <h3> Students Detail</h3>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="tblRecord">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Registration#
+                                    </th>
+                                    <th>
+                                        Full Name
+                                    </th>
+                                    <th>
+                                        Gender
+                                    </th>
+                                    <th>
+                                        Father Name
+                                    </th>
+                                    <th>
+                                        Phone
+                                    </th>
+                                    <th>
+                                        Email
+                                    </th>
+                                    <th>
+                                        Address
+                                    </th>
+                                    <th>
+                                        Shift
+                                    </th>
+                                    <th>
+                                        Degree
+                                    </th>
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Registration)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.FullName)
+                                        </td>
+                                        <td>
+                                            @if (item.User.Gender == true)
+                                            {
+                                                <span>Male</span>
+                                            }
+                                            else if (item.User.Gender == false)
+                                            {
+                                                <span>Female</span>
+                                            }
+                                            else
+                                            {
+                                                <span> </span>
+                                            }
+
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.FatherName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.Phone)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.Email)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.Address)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Shift.ShiftName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Degree.DegreeName)
+                                        </td>
+                                        <td>
+                                            <button data-toggle="modal" data-target="#mod-success" type="button" class="btn btn-success"> Accept</button>
+                                            <!-- Modal -->
+                                            <div class="modal fade" id="mod-success" tabindex="-1" role="dialog">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div class="text-center">
+                                                                <div class="i-circle success"><i class="fa fa-check"></i></div>
+                                                                <h4>Awesome!</h4>
+                                                                <p>Are you sure you want to Accept this Student request?</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+
+                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                            <button type="submit" class="btn btn-success">@Html.ActionLink("Proceed", "AcceptStudent", new { id = item.UserId }, new { @style = "color:white" })</button>
+                                                        </div>
+                                                    </div><!-- /.modal-content -->
+                                                </div><!-- /.modal-dialog -->
+                                            </div><!-- /.modal -->
+                                            <!-- Modal -->
+                                         
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @section scripts {
+                            <script>
+                                $(function () {
+                                    $('#tblRecord').DataTable()
+                                });
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

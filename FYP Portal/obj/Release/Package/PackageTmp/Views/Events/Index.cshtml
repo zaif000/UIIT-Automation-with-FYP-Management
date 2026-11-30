@@ -1,0 +1,82 @@
+﻿@model IEnumerable<TutorialCS.Models.Events>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<section class="content-header">
+    <h1>
+        Events List
+    </h1>
+
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-success">
+                <div class="box-header">
+                    <h3 class="box-title">Detail Information</h3>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <p>
+                        @Html.ActionLink("Create New", "Create")
+                    </p>
+                    <table class="table" id="tblRecord">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Event Name
+                                </th>
+                                <th>
+                                    Start Date
+                                </th>
+                                <th>
+                                    End Date
+                                </th>
+                                <th>
+                                    Prize
+                                </th>
+
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.EventName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.StartDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.EndDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Prize)
+                                    </td>
+                                    <td>
+                                        <button type="submit" class="btn btn-block">@Html.ActionLink("Edit", "Edit", new { id = item.EventID })</button>
+                                        <button type="submit" class="btn btn-block">@Html.ActionLink("Delete", "Delete", new { id = item.EventID })</button>
+                                        <button type="submit" class="btn btn-block">@Html.ActionLink("Details", "Details", new { id = item.EventID })</button>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                                @section scripts {
+                                    <script>
+                            $(function () {
+                                $('#tblRecord').DataTable()
+                            });
+                                    </script>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>

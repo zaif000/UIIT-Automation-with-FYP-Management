@@ -1,0 +1,155 @@
+﻿@model IEnumerable<FYP_Portal.Models.StudentMark>
+
+@{
+    ViewBag.Title = "FinalMarks";
+    Layout = "~/Views/Shared/_LayoutCoordinator.cshtml";
+}
+
+<div class="page-head">
+    <h2>Students</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Marks</a></li>
+        <li class="active">Final</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="block-flat">
+                <div class="header">
+                    <h3> FYP Final Marks Details</h3>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <div id="dvContents">
+                            <table class="table table-bordered" id="tblRecord">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            Registration#
+                                        </th>
+                                        <th>
+                                            Full Name
+                                        </th>
+                                        <th>
+                                            Group Name
+                                        </th>
+                                        <th>
+                                            Phone
+                                        </th>
+                                        <th>
+                                            Degree
+                                        </th>
+                                        <th>
+                                            Shift
+                                        </th>
+                                        <th>
+                                            Supervisor
+                                        </th>
+                                        <th>
+                                            Evaluator1
+                                        </th>
+                                        <th>
+                                            Evaluator2
+                                        </th>
+                                        <th>
+                                            Supervisor Marks
+                                        </th>
+                                        <th>
+                                            Evaluator1 Marks
+                                        </th>
+                                        <th>
+                                            Evaluator2 Marks
+                                        </th>
+                                        <th>
+                                            Total Marks
+                                        </th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student.Registration)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student.User.FullName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.StudentGroup.GroupName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student.User.Phone)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student.Degree.DegreeName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student.Shift.ShiftName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.StudentGroup.User.FullName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.EvaluatorsList.User1.FullName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.EvaluatorsList.User2.FullName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.SupervisorMarks)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Evaluator1Marks)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Evaluator2Marks)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.TotalMarks)
+                                            </td>
+
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        @section scripts {
+                            <script>
+                                $(function () {
+                                    $('#tblRecord').DataTable()
+                                });
+                            </script>
+                            <script>
+
+                                function PrintDiv() {
+                                    var divElements = document.getElementById("dvContents").innerHTML;
+                                    //Get the HTML of whole page
+                                    var oldPage = document.body.innerHTML;
+
+                                    //Reset the page's HTML with div's HTML only
+                                    document.body.innerHTML =
+                                      "<html><head><title></title></head><body>" +
+                                      divElements + "</body>";
+
+                                    //Print Page
+                                    window.print();
+
+                                    //Restore orignal HTML
+                                    document.body.innerHTML = oldPage;
+
+
+                                }
+
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="PrintDiv()"> Print </button>
+</div>

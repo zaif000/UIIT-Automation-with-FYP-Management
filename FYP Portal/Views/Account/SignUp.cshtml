@@ -1,0 +1,106 @@
+﻿@model FYP_Portal.ViewModels.StudentVM
+
+@{
+    ViewBag.Title = "SignUp";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div id="cl-wrapper" class="sign-up-container">
+        <div class="middle-sign-up">
+            <div class="block-flat">
+                <div class="header">
+                   
+                    <h3 class="text-center"><img class="logo-img" src="~/Content/img/logo.png" style="width:50px;height:auto" alt="logo" />FYP Portal</h3>
+                </div>
+                <div>
+                    <form style="margin-bottom: 0px !important;" class="form-horizontal" >
+                        <div class="content">
+                            <h5 class="title text-center"><strong>Sign Up</strong></h5>
+                            <hr />
+
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <div class="form-group">
+                                <label>Registration Number</label>
+                                @Html.EditorFor(model => model.Student.Registration, new { htmlAttributes = new { @class = "form-control" , placeholder="XX-Arid-XXXX" } })
+                                @Html.ValidationMessageFor(model => model.Student.Registration, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                @Html.EditorFor(model => model.User.FullName, new { htmlAttributes = new { @class = "form-control", placeholder = "XX-Arid-XXXX" } })
+                                @Html.ValidationMessageFor(model => model.User.FullName, "", new { @class = "text-danger" })
+                            </div>
+
+                                <div class="form-group">
+                                    <label>Father Name</label>
+                                    @Html.EditorFor(model => model.Student.FatherName, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.Student.FatherName, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <div class="form-group icheck">
+                                        <div class="row">
+                                            <div class="col-md-6 control-label">
+                                                @Html.RadioButtonFor(model => model.User.Gender, true)
+                                                <span>Male</span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                @Html.RadioButtonFor(model => model.User.Gender, false)
+                                                <span>Female</span>
+                                                @Html.ValidationMessageFor(model => model.User.Gender)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    @Html.EditorFor(model => model.User.Phone, new { htmlAttributes = new { @class = "form-control", placeholder = "0333 333 3333" } })
+                                    @Html.ValidationMessageFor(model => model.User.Phone, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    @Html.EditorFor(model => model.User.Email, new { htmlAttributes = new { @class = "form-control", placeholder = "XYZ@gmail.com" } })
+                                    @Html.ValidationMessageFor(model => model.User.Email, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group">
+                                    <label>Address</label>
+                                    @Html.EditorFor(model => model.User.Address, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.User.Address, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group">
+                                    <label>Select Degree</label>
+                                    @Html.DropDownListFor(model => model.Student.DegreeId, ViewBag.DegreeId as SelectList, "--Select Your Degree Title--", htmlAttributes: new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Student.DegreeId, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Select Shift</label>
+                                    @Html.DropDownListFor(model => model.Student.ShiftId, ViewBag.ShiftId as SelectList, "--Select Your Shift--", htmlAttributes: new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Student.ShiftId, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group">
+                                    <label>UserName</label>
+                                    @Html.EditorFor(model => model.User.UserName, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.User.UserName, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group has-feedback password">
+                                    <label>Password</label>
+                                    @Html.PasswordFor(model => model.User.Password, new { @class = "form-control", id = "passwordfield", @style = "background-color: transparent" })
+                                    @Html.ValidationMessageFor(model => model.User.Password)
+                                </div>
+                            </div>
+                        <div class="foot">
+                            <a href="/Account/Login" class="btn btn-default" data-dismiss="modal"> Login</a>
+                            <input type="submit" value="Sign Up" class="btn btn-primary" data-dismiss="modal" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}

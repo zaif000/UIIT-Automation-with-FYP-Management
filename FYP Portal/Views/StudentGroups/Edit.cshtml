@@ -1,0 +1,52 @@
+﻿@model FYP_Portal.Models.StudentGroup
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_LayoutStudent.cshtml";
+}
+
+<div class="page-head">
+    <h2>Students Group</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Group</a></li>
+        <li class="active">Change Supervisor</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="block-flat">
+            <div class="header">
+                <h3>Change Supervisor</h3>
+            </div>
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+           
+            <div class="content">
+                <div class="form-group">
+                    <label>Group Name</label>
+                    @Html.EditorFor(model => model.GroupName, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.GroupName, "", new { @class = "text-danger" })
+                </div>
+
+               
+                @if (ViewBag.tblUser != null)
+                {
+                    <div class="form-group">
+                        <label> Supervisor</label>
+                        @Html.DropDownListFor(model => model.SupervisorId, ViewBag.tblUser as SelectList, "--Select Your Group Supervisor--", htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SupervisorId, "", new { @class = "text-danger" })
+                    </div>
+                }
+
+
+                <button class="btn btn-primary" type="submit">Submit</button>
+
+            </div>
+        </div>
+    }
+</div>
+
+

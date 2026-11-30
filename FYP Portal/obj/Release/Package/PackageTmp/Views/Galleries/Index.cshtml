@@ -1,0 +1,66 @@
+﻿@model IEnumerable<TutorialCS.Models.Gallery>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content-header">
+    <h1>
+        Gallery Info
+    </h1>
+
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-success">
+                <div class="box-header">
+                    <h3 class="box-title">Detail Information</h3>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+
+                    <p>
+                        @Html.ActionLink("Create New", "Create")
+                    </p>
+                    <table class="table" id="tblRecord">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Video
+                                </th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="embed-responsive embed-responsive-16by9">
+                                            <iframe width="620" height="330" src="@Html.DisplayFor(modelItem => item.EmbedLink)" muted allowfullscreen></iframe>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button type="submit" class="btn btn-block">@Html.ActionLink("Edit", "Edit", new { id = item.LinkID })</button>
+                                        <button type="submit" class="btn btn-block">@Html.ActionLink("Delete", "Delete", new { id = item.LinkID })</button>
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                    @section scripts {
+                        <script>
+                            $(function () {
+                                $('#tblRecord').DataTable()
+                            });
+                        </script>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

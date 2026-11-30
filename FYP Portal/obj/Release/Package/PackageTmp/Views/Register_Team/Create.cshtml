@@ -1,0 +1,76 @@
+﻿@model TutorialCS.Models.Register_Team
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content-header">
+    <h1>
+        Add New Team
+    </h1>
+</section>
+<section class="content">
+
+    @using (Html.BeginForm("Create", "Register_Team", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-success">
+                <div class="box-header with-border">
+                    <h2 class="box-title">Team Details</h2>
+                </div>
+
+                    <!-- Left Input -->
+                        <div class="box-body has-success">
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <div class="form-group">
+                               <label>Team Name</label>
+                                    @Html.EditorFor(model => model.TeamName, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.TeamName, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>Captain Name</label>
+                                    @Html.EditorFor(model => model.CaptainName, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.CaptainName, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>Captain Email</label>
+                                    @Html.EditorFor(model => model.CaptainEmail, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.CaptainEmail, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>Captain Phone#</label>
+                                    @Html.EditorFor(model => model.CaptainPhone, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.CaptainPhone, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>Team Cover</label>
+                                <input type="file" name="file" class="form-control" accept="image/*" required>
+                                    @Html.ValidationMessageFor(model => model.TeamCover, "", new { @class = "text-danger" })
+                            </div>
+
+                          
+                        </div>
+                    <div class="box-footer">
+
+                        <div class="col-md-offset-2 col-md-2">
+                            <input type="submit" value="Create" class="btn btn-success btn-block" />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-block">@Html.ActionLink("Back to List", "Index")</button>
+                        </div>
+
+                    </div>
+
+            </div>
+        </div>
+</div>
+        }
+</section>

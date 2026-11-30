@@ -1,0 +1,71 @@
+﻿@model IEnumerable<FYP_Portal.Models.Document>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutCoordinator.cshtml";
+}
+
+<div class="page-head">
+    <h2>Helping Material</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li class="active">Files</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="block-flat">
+                <div class="header">
+                    <h3><button> @Html.ActionLink("Add New", "Create")</button></h3>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="tblRecord">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Submit Date
+                                    </th>
+                                    <th>
+                                        Attachment
+                                    </th>
+                                    <th>
+                                         Remarks
+                                    </th>
+                                   
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.SubmitDate)
+                                        </td>
+                                      
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Remarks)
+                                        </td>
+                                        <td>
+                                            <a href="@Html.DisplayFor(modelItem => item.FilePath)"> @Html.DisplayFor(modelItem => item.FileName) </a>
+
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @section scripts {
+                            <script>
+                                $(function () {
+                                    $('#tblRecord').DataTable()
+                                });
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

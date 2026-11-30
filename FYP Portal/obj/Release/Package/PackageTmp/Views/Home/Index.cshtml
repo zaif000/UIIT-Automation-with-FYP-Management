@@ -1,0 +1,137 @@
+﻿@model IEnumerable<TutorialCS.Models.Gallery>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+ <!--cover section slider -->
+<section id="home" class="home-cover">
+    <div id="sliderimages" class="cover_slider owl-carousel owl-theme">
+        <div class="cover_item" style="background: url('@ViewBag.Slider1');">
+            <div class="slider_content">
+                <div class="slider-content-inner">
+                    <div class="container">
+                        <div class="slider-content-center">
+                            <h2 class="cover-title">
+                                @ViewBag.WhiteCaption1
+                            </h2>
+                            <strong class="cover-xl-text">@ViewBag.RedCaption1</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cover_item" style="background: url('@ViewBag.Slider2');">
+            <div class="slider_content">
+                <div class="slider-content-inner">
+                    <div class="container">
+                        <div class="slider-content-left">
+                            <h2 class="cover-title">
+                                @ViewBag.WhiteCaption2
+                            </h2>
+                            <strong class="cover-xl-text"> @ViewBag.RedCaption2</strong>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cover_item" style="background: url('@ViewBag.Slider3');">
+            <div class="slider_content">
+                <div class="slider-content-inner">
+                    <div class="container">
+                        <div class="slider-content-center">
+                            <h2 class="cover-title">
+                                @ViewBag.WhiteCaption3
+                            </h2>
+                            <strong class="cover-xl-text">@ViewBag.RedCaption3</strong>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cover_nav">
+        <ul class="cover_dots">
+            <li class="active"><span>1</span></li>
+            <li><span>2</span></li>
+            <li><span>3</span></li>
+        </ul>
+    </div>
+</section>
+    <!-- Content Header (Page header) -->
+    <!--Img section-->
+    <div class="row" style="text-align:center">
+        <div id="bottomrow" class="col-md-12" style="text-align:center">
+          
+        </div>
+    </div>
+
+    <div class="row" style="background-color:whitesmoke;background-size:cover;background-position:center center;background-attachment:fixed;margin-top:25px;">
+        <div class="col-md-12" style="text-align:center;padding-top:100px;">
+
+            <h3>Our Mission is to <span>Nurture</span> Great Talents</h3>
+            <p>
+                Football Club Reliance widely known as Reliance Fc is a professional Football Club
+                based in Islamabad founded in 2017 by its owner <strong>Inam Ul Amin</strong> .
+                This football club consists of highly professional players
+                belonging to northern areas of Pakistan such as Chitral a beautiful area under KPK.
+                Our main purpose is to nurture our great talents who are not being given any platform
+                to showcase their talent.
+            </p>   <div class="wheel-testimonial-info">
+                <span><b>Inam Ul Amin</b></span>
+                <br /> <strong> Founder of Reliance Chitral FC</strong>
+            </div>
+        </div>
+    </div>
+    <!-- end -->
+  
+    <!--Parallex-->
+    <!--video gallery-->
+    <div class="container-fluid" id="gal" style="background-color:whitesmoke;background-size:cover;padding-top:10px">
+        <br /><br /> <h3 style="text-align:center"> Gallery</h3>
+        <div class="row" style="padding:25px;">
+            @foreach (var item in Model)
+            {
+                <div class="col-sm-4 nopadding" style="margin-top:10px">
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe width="560" height="315" src="@Html.DisplayFor(modelItem => item.EmbedLink)" muted allowfullscreen></iframe>
+                        <br />
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!--End vid gallery-->
+    <section id="wrapper">
+        <div class="layer bottom" style="height:450px">
+            <div class="content-wrap">
+                <div class="content-body">
+                    <h1>Reliance Football Ground Booking</h1>
+                   
+                    <table id="booking" border="1" style="text-align:left;margin-left:30px;width:250px;"></table>
+                </div>
+
+                <img src="@ViewBag.Booking" style="width:400px;height:auto" />
+            </div>
+        </div>
+   
+        <div class="layer top" style="height:450px">
+            <div class="content-wrap">
+                <div class="content-body">
+                    <h4>RELIANCE CHITRAL </h4>
+                    <p>
+                        <strong>
+                            FOOTBALL ACADEMY
+                        </strong>
+                    </p>
+                  
+                    <table align="center" id="academy" border="1" style="text-align:left;width:250px"></table>
+                    </div>
+                    <img src="@ViewBag.Academy" style="width:400px;height:auto;" />
+                </div>
+        </div>
+    <div class="handle">
+    </div>
+            </section>
+    <!--End animated portion-->

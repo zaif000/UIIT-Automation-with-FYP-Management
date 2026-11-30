@@ -1,0 +1,98 @@
+﻿@model IEnumerable<FYP_Portal.Models.EvaluatorsList>
+
+@{
+    ViewBag.Title = "MidSchedule";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-head">
+    <h2>Mid Schedule</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Evaluation Schedule</a></li>
+        <li class="active">Mid</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="block-flat">
+                <div class="header">
+                    <h3> Groups List</h3>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="tblRecord">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Registration Number
+                                    </th>
+                                    <th>
+                                       Student Name
+                                    </th>
+                                    <th>
+                                        Degree
+                                    </th>
+                                    <th>
+                                        Title
+                                    </th>
+                                    <th>
+                                        Shift
+                                    </th>
+                                    <th>
+                                        Date Time
+                                    </th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.Student1.Registration)
+                                            <hr/>
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.Student2.Registration)
+                                            <hr />
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.Student3.Registration)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.Student1.User.FullName)
+                                            <hr />
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.Student2.User.FullName)
+                                            <hr />
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.Student3.User.FullName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.Student1.Degree.DegreeName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.GroupName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.Student1.Shift.ShiftName)
+                                        </td>
+                                       
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.EvaluataionTime)
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @section scripts {
+                            <script>
+                                $(function () {
+                                    $('#tblRecord').DataTable()
+                                });
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

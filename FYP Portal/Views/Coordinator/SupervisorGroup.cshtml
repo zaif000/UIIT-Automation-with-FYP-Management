@@ -1,0 +1,18 @@
+﻿@model IEnumerable<FYP_Portal.ViewModels.SupervisorGroups>
+
+
+
+@foreach (var item in Model)
+{
+
+    <div class="butpro butstyle">
+        <div class="sub">
+            <h2>@Html.DisplayFor(modelItem => item.SupervisorName)</h2>
+            <span>@Html.DisplayFor(modelItem => item.Count)</span>
+        </div>
+        <div class="stat"><span class="up">Groups</span></div>
+    </div>
+
+}
+
+

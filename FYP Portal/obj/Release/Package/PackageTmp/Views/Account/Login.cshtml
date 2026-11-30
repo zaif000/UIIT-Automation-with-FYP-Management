@@ -1,0 +1,42 @@
+﻿@model TutorialCS.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(true)
+    <div class="box has-success" style="background-color: transparent; color:green">
+        <h2 class="login-box-msg" style="font-family:'Lucida Calligraphy'"><strong> Login </strong></h2>
+
+        <div class="form-group has-feedback">
+            @Html.TextBoxFor(model => model.Username, new { @class = "form-control", @placeholder = "USERNAME", @style = "background-color: transparent" })
+            <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
+            @Html.ValidationMessageFor(model => model.Username)
+        </div>
+        <div class="form-group has-feedback password">
+            @Html.PasswordFor(model => model.Password, new { @class = "form-control", id = "passwordfield", @placeholder = "PASSWORD", @style = "background-color: transparent" })
+            <span class="glyphicon glyphicon-eye-open "></span> <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+
+            @Html.ValidationMessageFor(model => model.Password)
+        </div>
+        <div class="row">
+            
+            <!-- /.col -->
+            <div class="col-xs-12">
+                @*  <div class="col-md-offset-2 col-md-2">*@
+                <input type="submit" value="Sign In" class="btn btn-success btn-block" />
+            </div>
+
+            <!-- /.col -->
+        </div>
+        <!-- /.social-auth-links -->
+        
+    </div>
+}
+

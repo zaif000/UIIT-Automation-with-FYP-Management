@@ -1,0 +1,114 @@
+﻿@model IEnumerable<FYP_Portal.Models.User>
+
+@{
+    ViewBag.Title = "Employees";
+    Layout = "~/Views/Shared/_LayoutAdministrator.cshtml";
+}
+
+<div class="page-head">
+    <h2>Employee List</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Employee</a></li>
+        <li class="active">Details</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="block-flat">
+                <div class="header">
+                    <h3> Employee Detail</h3>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="tblRecord">
+                            <thead>
+                                <tr>
+                                    
+                                    <th>
+                                        Full Name
+                                    </th>
+                                    <th>
+                                        Gender
+                                    </th>
+                                    
+                                    <th>
+                                        Phone
+                                    </th>
+                                    <th>
+                                        Email
+                                    </th>
+                                    <th>
+                                        Address
+                                    </th>
+                                    
+                                    <th>
+                                        Role Name
+                                    </th>
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.FullName)
+                                        </td>
+                                        <td>
+                                            @if (item.Gender == true)
+                                            {
+                                                <span>Male</span>
+                                            }
+                                            else if (item.Gender == false)
+                                            {
+                                                <span>Female</span>
+                                            }
+                                            else
+                                            {
+                                                <span> </span>
+                                            }
+
+                                        </td>
+
+                                        
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Phone)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Email)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Address)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Role.RoleName)
+                                        </td>
+                                        <td>
+                                            <button>   @Html.ActionLink("Delete", "DeleteConfirmed", new { id = item.UserId })</button>
+                                        </td>
+                                        
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @section scripts {
+                            <script>
+                                $(function () {
+                                    $('#tblRecord').DataTable()
+                                });
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

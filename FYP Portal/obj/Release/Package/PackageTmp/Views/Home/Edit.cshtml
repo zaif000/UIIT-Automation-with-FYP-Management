@@ -1,0 +1,106 @@
+﻿@model TutorialCS.Models.Content
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content-header">
+    <h1>
+        Web Front Content
+    </h1>
+</section>
+<section class="content">
+
+    @using (Html.BeginForm("Edit", "Home", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-success">
+                    <div class="box-header with-border">
+                        <h2 class="box-title">Content Details</h2>
+                    </div>
+
+                    <div class="box-body has-success">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        @Html.HiddenFor(model => model.ContentID)
+
+                        <div class="form-group">
+                            <label>Academy Days</label>
+                            @Html.EditorFor(model => model.Days, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Days, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Membership Fee</label>
+                            @Html.EditorFor(model => model.MembershipFee, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.MembershipFee, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Monthly Fee</label>
+                            @Html.EditorFor(model => model.MonthlyFee, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.MonthlyFee, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Booking Normal Time</label>
+                            @Html.EditorFor(model => model.NormalTime, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.NormalTime, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Normal Time Rate</label>
+                            @Html.EditorFor(model => model.NormalRate, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.NormalRate, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Booking Peak Time</label>
+                            @Html.EditorFor(model => model.PeakTime, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.PeakTime, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Peak Time Rate</label>
+                            @Html.EditorFor(model => model.PeakRate, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.PeakRate, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Booking No</label>
+                            @Html.EditorFor(model => model.BookingNo, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.BookingNo, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Academy Contact</label>
+                            @Html.EditorFor(model => model.AcademyNo, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.AcademyNo, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Facebook Link</label>
+                            @Html.EditorFor(model => model.FacebookLink, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.FacebookLink, "", new { @class = "text-danger" })
+                        </div>
+
+                    </div>
+                    <div class="box-footer">
+
+                        <div class="col-md-offset-2 col-md-2">
+                            <input type="submit" value="Save" class="btn btn-success btn-block" />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-block">@Html.ActionLink("Back to List", "DashBoard")</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</section>

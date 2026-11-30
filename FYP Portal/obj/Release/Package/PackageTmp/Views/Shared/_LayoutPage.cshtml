@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Reliance Football</title>
+    @*<link href="/Content/css/bootstrap.min.css" rel="stylesheet" />*@
+    <link rel="stylesheet" href="/bower_components/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/bower_components/bootstrap/dist/css/bootstrap.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/bower_components/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/dist/css/skins/_all-skins.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="/bower_components/Ionicons/css/ionicons.min.css">
+    @*<link href="/Content/css/ionicons.min.css" rel="stylesheet" />*@
+    <!-- Carousel CSS -->
+    <link href="/Content/css/owl.carousel.min.css" rel="stylesheet" />
+    <link href="/Content/css/owl.theme.default.min.css" rel="stylesheet" />
+    <!-- Animate CSS -->
+     <link rel="stylesheet" href="assets/css/animate.min.css">
+   
+    <!-- Custom styles for this template -->
+    <!-- Theme style -->
+    <link rel="stylesheet" href="/dist/css/AdminLTE.min.css">
+    <link href="/Content/css/main.css" rel="stylesheet" />
+
+</head>
+<body class="hold-transition skin-blue layout-top-nav">
+    @*<div class="loader">
+            <div class="loader-outter">
+                <strong style="color:#f50136">Please Wait</strong> <br/><br />
+            Mobile Users Please <br /> Use Landscape Screen
+            </div>
+            <div class="loader-inner">
+            </div>
+
+        </div>*@
+
+    <div class="wrapper">
+        <header class="main-header">
+            <nav class=" navbar navbar-static-top" style="background-color:#525252;">
+                <div class=" container">
+                    <div class=" navbar-header">
+                        <img src="/Content/img/bg/reliance.png" style="width:100px;height:auto;margin-right:100px" alt="football" />
+                        @*<a href="/Home/Index" class="navbar-brand"><b>Reliance</b>Football</a>*@
+                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                    </div>
+                    <!-- Collect the nav links, forms, and other content for toggling -->
+                    <div class="collapse navbar-collapse pull-left" id="navbar-collapse" style="margin-top:20px">
+                        <ul class="nav navbar-nav">
+                            <li><a href="/Home/Index">Home</a></li>
+                            <li><a href="/Register_Team/RegisterTeam">Team Registration</a></li>
+                            <li><a href="/Booking/BookingSlot">Booking Slot</a></li>
+                            <li><a href="/Events/EventsList">Events</a></li>
+                            <li><a href="#contact">Contact Us</a></li>
+                        </ul>
+
+                    </div>
+                </div>
+                <!-- /.container-fluid -->
+            </nav>
+        </header>
+
+        <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper">
+            @RenderBody()
+        </div>
+        <!-- /.content-wrapper -->
+        <footer id="contact">
+            <div class="container">
+                <div class="row justify-content-center">
+
+                    <div class="col-md-2">
+                    </div>
+                    <div class="col-md-4">
+                        <div class="footer_box">
+                            <div class="footer_header">
+                                <h4 style="color:whitesmoke">
+                                    Reliance Chitral FC
+                                </h4>
+                            </div>
+                            <div class="footer_box_body">
+                                <ul id="footerfc" class="instagram_list"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="footer_box">
+                            <div class="footer_header">
+                                <h4 style="color:whitesmoke">
+                                    Address & Contact
+                                </h4>
+                            </div>
+                            <div class="footer_box_body">
+                                <div class="mapouter">
+                                    <div class="gmap_canvas">
+                                        <iframe width="370" height="320" id="gmap_canvas" src="https://maps.google.com/maps?q=Football%20Ground%2C%20F-7%2F1%2CIslamabad&t=&z=13&ie=UTF8&iwloc=&output=embed" frameborder="1" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+                                        <a href="https://www.embedgooglemap.net"></a>
+                                    </div>
+                                    <style>
+                                        .mapouter {
+                                            /*text-align: center;*/
+                                            height: 320px;
+                                            width: 640px;
+                                        }
+
+                                        .gmap_canvas {
+                                            /*padding-left:50px;*/
+                                            overflow: hidden;
+                                            background: none !important;
+                                            height: 320px;
+                                            width: 420px;
+                                        }
+                                    </style>
+                                </div>
+                                <strong>Chitral Football Ground </strong>Street 29,F7/1, Islamabad <br />
+                                <label id="contactus">@*<strong>Booking Number</strong> 0330-2544273*@</label>
+                                <ul class="footer_social">
+
+                                    <li id="facebook">
+                                        @*<a href="https://www.facebook.com/reliancefcofficial/"> &nbsp;&nbsp;F&nbsp;&nbsp;acebook</a>*@
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <div class="copyright_footer">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-12">
+                        <p>
+                            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                            Copyright &copy; RelianceFootball
+                            <script>document.write(new Date().getFullYear());</script> All rights reserved
+                            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+        <!--footer end -->
+        <!-- jquery -->
+    <script src="/Scripts/adminlte.js"></script>
+        <script src="/Content/js/jquery.min.js"></script>
+        <!-- bootstrap -->
+        <script src="/Content/js/popper.js"></script>
+        <script src="/Content/js/bootstrap.min.js"></script>
+        <script src="/Content/js/waypoints.min.js"></script>
+        <!--slick carousel -->
+        <script src="/Content/js/owl.carousel.min.js"></script>
+        <!--parallax -->
+        <script src="/Content/js/parallax.min.js"></script>
+        <!--Counter up -->
+        <script src="/Content/js/jquery.counterup.min.js"></script>
+        <!--Counter down -->
+        <script src="/Content/js/jquery.countdown.min.js"></script>
+        <!-- WOW JS -->
+        <script src="/Content/js/wow.min.js"></script>
+        <!-- Custom js -->
+        <script src="/Content/js/main.js"></script>
+        <script src="/Content/js/vidGal/animatedPortion.js"></script>
+        <script>
+            $(document).ready(function () {
+                getFooter();
+                getSliderBottomRow();
+                getContent();
+                function getFooter() {
+                    $.ajax({
+                        type: "GET",
+                        url: "/Home/FooterImages",
+                        success: function (data) {
+                            var footerCFC = "";
+                            var count = 0;
+                            $.each(data, function (k, v) {
+                                footerCFC += '<li>' +
+                                            '<a href="' + v.ImagePath + '">' +
+                                               '<img src="' + v.ImagePath + '" style="width:130px;height:130px" alt="instagram">' +
+                                            '</a></li>';
+                            });
+
+                            $('#footerfc').html(footerCFC).destroy();
+                            $('#footerfc').html(footerCFC);
+                        },
+                        error: function (data) {
+                            console.log(data);
+                        }
+                    });
+                }
+
+                function getSliderBottomRow() {
+                    $.ajax({
+                        type: "GET",
+                        url: "/Home/SliderBottom",
+                        success: function (data) {
+                            var bottomRow = "";
+                            $.each(data, function (k, v) {
+                                bottomRow += '<a href="' + v.ImagePath + '"><img src="' + v.ImagePath + '" class="img_Animate" style="width:300px;height:240px;margin-left:10px;" /></a>';
+                            });
+
+                            $('#bottomrow').html(bottomRow).destroy();
+                            $('#bottomrow').html(bottomRow);
+                        },
+                        error: function (data) {
+                            console.log(data);
+                        }
+                    });
+                }
+
+                function getContent() {
+                    $.ajax({
+                        type: "GET",
+                        url: "/Home/Content",
+                        success: function (data) {
+                            var count = 0;
+                            var facebook = "";
+                            var contact = "";
+                            var acad = "";
+                            var booking = "";
+                            //   $.each(data, function (k, v) {
+                            if (count == 0) {
+                                facebook = '<a href="' + data.FacebookLink + '"> &nbsp;&nbsp;F&nbsp;&nbsp;acebook</a>';
+                                contact = '<strong>Contact Number: </strong>' + data.BookingNo;
+                                acad = '<tr><td colspan="2" align="center">' + data.Days + '</td> </tr><tr><td>Membership Fee</td>' +
+                                 '<td>' + data.MembershipFee + '</td></tr><tr><td>Monthly Fee</td><td>' + data.MonthlyFee + '</td></tr><tr><td colspan="2">Contact Us :' + data.AcademyNo + '</td></tr>';
+                                booking = '<tr><td colspan="2" align="center">Booking Rates</td> </tr><tr><td>' + data.NormalTime + '</td><td>' + data.NormalRate + '</td>' +
+                                '</tr> <tr><td>' + data.PeakTime + '</td><td>' + data.PeakRate + '</td> </tr><tr><td colspan="2">Booking No :' + data.BookingNo + '</td></tr>';
+                                count++;
+                            }
+                            //   });
+
+                            $('#facebook').html(facebook);
+                            $('#contactus').html(contact);
+                            $('#academy').html(acad);
+                            $('#booking').html(booking);
+                        },
+                        error: function (data) {
+                            console.log(data);
+                        }
+                    });
+                }
+
+            });
+        </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125254385-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-125254385-1');
+    </script>
+        @RenderSection("scripts", required: false)
+</body>
+
+        </html>

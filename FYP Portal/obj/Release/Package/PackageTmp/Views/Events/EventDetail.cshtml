@@ -1,0 +1,88 @@
+﻿@model TutorialCS.Models.Events
+
+@{
+    ViewBag.Title = "EventDetail";
+    Layout = "~/Views/Shared/_LayoutBooking.cshtml";
+}
+
+<section class="content-header">
+    <h1 style="text-align:center">
+        @Html.DisplayFor(model => model.EventName)
+    </h1>
+
+</section>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <a href="@Html.DisplayFor(model => model.EventCover)">
+                    <img src="@Html.DisplayFor(model => model.EventCover)" class="img_animate" />
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <table width="100%">
+                    <tr>
+                        <td>
+                            <h4>
+                                Event Start From
+                            </h4>
+                        </td>
+                        <td>
+                            <h5>
+                                @Html.DisplayFor(model => model.StartDate)
+                            </h5>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h4>
+                                Event End Date
+                            </h4>
+                        </td>
+                        <td>
+                            <h5>
+                                @Html.DisplayFor(model => model.EndDate)
+                            </h5>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h4>
+                                Prize for Wining Team
+                            </h4>
+                        </td>
+                        <td>
+                            <h5>
+                                @Html.DisplayFor(model => model.Prize)
+                            </h5>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h4>
+                                Contact Info
+                            </h4>
+                        </td>
+                        <td>
+                            <h5>
+                                @Html.DisplayFor(model => model.PhoneNo)
+                            </h5>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            @Html.DisplayFor(model => model.Description)
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-block">@Html.ActionLink("Back to List", "EventsList")</button>
+            </div>
+        </div>
+    </div>
+</section>

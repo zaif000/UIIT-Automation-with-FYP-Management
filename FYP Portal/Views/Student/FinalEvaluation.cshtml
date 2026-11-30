@@ -1,0 +1,152 @@
+﻿@model FYP_Portal.ViewModels.GroupMarksVM
+
+@{
+    ViewBag.Title = "FinalEvaluation";
+    Layout = "~/Views/Shared/_LayoutStudent.cshtml";
+}
+
+<div class="page-head">
+    <h2>FYP Evaluation</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Marks</a></li>
+        <li class="active">Final</li>
+    </ol>
+    <h3> @Html.ValidationSummary(true) </h3>
+</div>
+
+@if (Model != null)
+{
+
+    <div class="cl-mcont">
+        <div class="row" style="width:100%" id="dvContents">
+            <div class="col-sm-12 col-md-12">
+                <div class="block-flat">
+                    <div class="header" style="background-color:#2494F2;color:white">
+                        <h3 style="text-align:center"> Evaluation Details</h3>
+                    </div>
+                    <div class="content">
+                        <table class="no-border">
+                            <thead class="no-border">
+                                <tr>
+                                    <th style="width:40%;">Title</th>
+                                    <th class="text-right" style="width:60%;">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="no-border-y">
+                                <tr>
+                                    <td style="width:30%;">Group Name</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.GroupDetail.GroupName)</td>
+                                </tr>
+                                <tr>
+                                    <td style="width:30%;">Group Members</td>
+                                    <td class="text-right">
+                                        @Html.DisplayFor(model => model.GroupDetail.Student1.User.FullName)
+                                        <br />@Html.DisplayFor(model => model.GroupDetail.Student2.User.FullName)
+                                        <br />@Html.DisplayFor(model => model.GroupDetail.Student3.User.FullName)
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="width:30%;">Selected Supervisor</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.GroupDetail.User.FullName)</td>
+                                </tr>
+                                <tr>
+                                    <td style="width:30%;">Group Evaluation Time</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.Evaluator.EvaluataionTime)</td>
+                                </tr>
+                                <tr>
+                                    <td style="width:30%;">Group Evaluators</td>
+                                    <td class="text-right">
+                                        @Html.DisplayFor(model => model.Evaluator.User1.FullName)
+                                        <br />@Html.DisplayFor(model => model.Evaluator.User2.FullName)
+                                    </td>
+                                </tr>
+                                <tr></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <br />
+                    <div class="header" style="background-color:#2494F2;color:white">
+                        <h3 style="text-align:center"> Given Marks</h3>
+                    </div>
+                    <div class="content">
+                        <table class="no-border">
+                            <thead class="no-border">
+                                <tr>
+                                    <th style="width:30%;">Members</th>
+                                    <th class="text-right">@Html.DisplayFor(model => model.GroupDetail.User.FullName)</th>
+                                    <th class="text-right">@Html.DisplayFor(model => model.Evaluator.User1.FullName)</th>
+                                    <th class="text-right">@Html.DisplayFor(model => model.Evaluator.User2.FullName)</th>
+                                    <th class="text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody class="no-border-y">
+                                <tr>
+                                    <td style="width:30%;">@Html.DisplayFor(model => model.GroupDetail.Student1.User.FullName)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[0].SupervisorMarks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[0].Evaluator1Marks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[0].Evaluator2Marks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[0].TotalMarks)</td>
+                                </tr>
+                                <tr>
+                                    <td style="width:30%;">@Html.DisplayFor(model => model.GroupDetail.Student2.User.FullName)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[1].SupervisorMarks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[1].Evaluator1Marks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[1].Evaluator2Marks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[1].TotalMarks)</td>
+                                </tr>
+                                <tr>
+                                    <td style="width:30%;">@Html.DisplayFor(model => model.GroupDetail.Student3.User.FullName)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[2].SupervisorMarks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[2].Evaluator1Marks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[2].Evaluator2Marks)</td>
+                                    <td class="text-right">@Html.DisplayFor(model => model.MarksDetail[2].TotalMarks)</td>
+
+                                </tr>
+
+                                <tr></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="PrintDiv()"> Print </button>
+    </div>
+
+}
+
+@section scripts
+    {
+    <script>
+
+        function PrintDiv() {
+            var divElements = document.getElementById("dvContents").innerHTML;
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            document.body.innerHTML = oldPage;
+
+
+            //var divContents = document.getElementById("dvContents").innerHTML;
+            //var printWindow = window.open('', '', 'height=600,width=800');
+            //printWindow.document.write('<html><head><title>Marks Details</title>');
+            //printWindow.document.write('</head><body style="margin-top:50px;">');
+            //printWindow.document.write(divContents);
+            //printWindow.document.write('</body></html>');
+            //printWindow.document.close();
+            //printWindow.print();
+        }
+
+    </script>
+}

@@ -1,0 +1,64 @@
+﻿@model IEnumerable<TutorialCS.Models.Events>
+
+@{
+    ViewBag.Title = "EventsList";
+    Layout = "~/Views/Shared/_LayoutBooking.cshtml";
+}
+<div class="container">
+    <div class="row" style="background-size:cover;background-position:center center;background-attachment:fixed;margin-top:25px;">
+        <div class="col-md-12" style="text-align:center;">
+
+            <h3><b>Motivate <span> Our </span> Great Talents</b></h3>
+            <p>
+                Reliance Football want to grow and develop our youth football players
+                because now a days Football plays key role in the whole world.
+                So, <strong>Inam Ul Amin</strong> CEO of reliance football decided to held events,
+                to motivate football players and increase passion of football in pakistan. .
+               
+            </p>   <div class="wheel-testimonial-info">
+                <span><b>Inam Ul Amin</b></span>
+                <br /> <strong> Founder of Reliance Chitral FC</strong>
+            </div>
+        </div>
+    </div>
+</div>
+<br/>
+<br />
+<div class="row" style="text-align:center">
+    <div id="bottomrow" class="col-md-12" style="text-align:center">
+        <a href="~/Content/img/bg/quote1.jpg"><img src="~/Content/img/bg/quote1.jpg" class="img_Animate" style="width:300px;height:240px;margin-left:10px;" /></a>
+        <a href="~/Content/img/bg/quote2.png"><img src="~/Content/img/bg/quote2.png" class="img_Animate" style="width:300px;height:240px;margin-left:10px;" /></a>
+        <a href="~/Content/img/bg/quote3.jpg"><img src="~/Content/img/bg/quote3.jpg" class="img_Animate" style="width:300px;height:240px;margin-left:10px;" /></a>
+    </div>
+</div>
+
+<div class="demo-title">
+    <h1 class="display-1">Events</h1>
+    <p>Please Join Us</p>
+</div>
+<h4 style="text-align:center">@ViewBag.Events</h4>
+@foreach (var item in Model)
+                            {
+<div class="post" id="post1">
+    <div class="caption">
+        <div class="author">
+            <div class="name"> <h2> @Html.DisplayFor(modelItem => item.EventName) </h2></div><br />
+            <div class="meta">From @Html.DisplayFor(modelItem => item.StartDate) to @Html.DisplayFor(modelItem => item.EndDate)</div>
+            <div class="meta"> <strong> Prize : </strong>  @Html.DisplayFor(modelItem => item.Prize)</div>
+        </div>
+        <div class="text">
+            <p><br/> @Html.DisplayFor(modelItem => item.Description)</p>
+            <br/>
+            <br/>
+        </div>
+        <div class="meta"> <strong> Contact Us : </strong>  @Html.DisplayFor(modelItem => item.PhoneNo)</div>
+    </div>
+    <!-- / .caption -->
+    @*<div class="category"></div>*@
+    <div class="content">
+        <img src="@Html.DisplayFor(modelItem => item.EventCover)" class=" img" alt="">
+    </div>
+</div>
+}
+<br/>
+<br/>

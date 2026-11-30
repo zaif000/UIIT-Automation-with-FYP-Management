@@ -1,0 +1,168 @@
+﻿
+
+
+.img_Animate:hover {
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    transform: scale(1.1);
+    transition: all 0.45s ease;
+    cursor: pointer;
+}
+
+/*Event List Section*/
+
+.post {
+  position: relative;
+  width: 92vw;
+  height: auto;
+  margin: auto;
+  margin-bottom: 1rem;
+  background-color: #fff;
+  color: #000;
+  border-radius: 5px;
+  margin-bottom: 3rem;
+}
+.post .caption {
+  position: relative;
+  height: inherit;
+  background-color: inherit;
+  padding: 10px;
+}
+.post .content {
+  position: relative;
+  height: inherit;
+  padding: 10px;
+}
+.post .content .img {
+  width: 100%;
+  height: auto;
+}
+.post .author {
+  position: relative;
+  margin-bottom: 3rem;
+}
+.post .author .avatar {
+  position: relative;
+  float: left;
+  width: 3rem;
+  border-radius: 50%;
+}
+.post .author .name {
+  position: relative;
+  float: left;
+  font-size: 1rem;
+  font-weight: 500;
+  padding-left: 1rem;
+}
+.post .meta {
+  float: left;
+  padding-left: 1rem;
+  color: #000;
+}
+.post .caption .text {
+  margin: .5rem 0;
+}
+.post .category {
+  visibility: hidden;
+}
+
+/*=== Large devices (desktops, 992px and up) ===*/
+@media (min-width: 992px) {
+.post {
+  width: 75vw;
+  height: 400px; 
+}
+.post .caption {
+  float: left;
+  padding: 2rem;
+}
+.post .author {
+  margin-bottom: 5rem;
+}
+.post .author .avatar {
+}
+.post .author .name {
+}
+.post .caption .meta {
+}
+.post .caption .text {
+  margin: 1rem 0;
+}
+.post .content {
+  float: left;
+  padding: 0;
+}
+.post .content .img {
+  height: 100%;
+}
+.post .category {
+  visibility: visible;
+}
+}
+
+/* =======================================
+ post#1
+========================================*/
+/*=== Large devices (desktops, 992px and up) ===*/
+@media (min-width: 992px) {
+#post1 {
+  background-color:#212226;
+  color: #fff;
+}
+#post1 .caption {
+  width: 30%;
+}
+#post1 .caption .meta {
+  float: left;
+  padding-left: 1rem;
+  color: #808080;
+}
+#post1 .caption .text {
+}
+#post1 .category {
+  position: absolute;
+  top: 10%;
+  right: 0;
+  padding: .5rem;
+  background-color: #808080;
+  z-index: 5;
+}
+#post1 .content {
+  width: 70%;
+}
+} 
+.demo-title {
+  text-align: center;
+  color: #808080;
+  padding-top: 10vh;
+  padding-bottom: 6vh;
+}
+.post {
+  border: 1px solid #eee;
+  /* box-shadow: 2px 2px 2px 2px #ddd; */
+}
+.demo-more {
+  text-align: center;
+  color: #808080;
+  padding-top: 10vh;
+  padding-bottom: 10vh;
+}
+.demo-more i {
+  color: #696969;
+}
+.update-note {
+  position: absolute;
+  top: 2%;
+  left: 2%;
+  background-color: rgb(33, 33, 33);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0 15px;  
+}
+a {
+  text-decoration: underline;
+  color: #696969;
+  font-weight: 600;
+}
+a:hover {
+  color: #696969;
+}              

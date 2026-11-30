@@ -1,0 +1,22 @@
+https://www.youtube.com/watch?v=Dz1HHNKSYeM
+
+ $.ajax({
+                    type: "GET",
+                    url: '/Supervisor/GroupsData',
+                    data: { 'GroupId': GroupId },
+                    success: function (data) {
+                       
+                            $('#mem1Marks').val(data.GroupName);
+                            $('#mem2Marks').val(data.Student2.User.FullName);
+                            $('#mem3Marks').val(data.Student3.User.FullName);
+
+                       
+
+                    },
+                    error: function (data) {
+                        console.log(data);
+                    }
+                });
+
+
+

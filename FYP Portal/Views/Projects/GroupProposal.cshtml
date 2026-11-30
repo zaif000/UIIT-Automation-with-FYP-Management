@@ -1,0 +1,88 @@
+﻿@model IEnumerable<FYP_Portal.Models.Project>
+
+@{
+    ViewBag.Title = "GroupProposal";
+    Layout = "~/Views/Shared/_LayoutStudent.cshtml";
+}
+
+<div class="page-head">
+    <h2>My Submitted Proposal Status</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Project</a></li>
+        <li class="active">Proposals</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="block-flat">
+                <div class="header">
+                    <h3><button> @Html.ActionLink("Submit Proposal", "Create")</button></h3>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="tblRecord">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Submit Date
+                                    </th>
+                                    <th>
+                                        Group Name
+                                    </th>
+                                    <th>
+                                        ProjectTitle
+                                    </th>
+                                    <th>
+                                        Status
+                                    </th>
+                                    <th>
+                                        Supervisor Remarks
+                                    </th>
+                                    <th>
+                                        Attachment
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.SubmitDate)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.StudentGroup.GroupName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.ProjectTitle)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Status.StatusName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Remarks)
+                                        </td>
+                                        <td>
+                                            <a href="@Html.DisplayFor(modelItem => item.FilePath)"> @Html.DisplayFor(modelItem => item.FileName) </a>
+
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @section scripts {
+                            <script>
+                                $(function () {
+                                    $('#tblRecord').DataTable()
+                                });
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

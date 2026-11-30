@@ -1,0 +1,94 @@
+﻿@model IEnumerable<TutorialCS.Models.SliderDetail>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<section class="content-header">
+    <h1>
+        Slider Images Detail
+    </h1>
+
+</section>
+
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-success">
+                <div class="box-header">
+                    <h3 class="box-title">Detail Information</h3>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <p>
+                        @Html.ActionLink("Add New", "Create")
+                    </p>
+                    <table class="table" id="tblRecord">
+                        <thead>
+                            <tr>
+                                <th>
+                                    White Caption
+                                </th>
+                                <th>
+                                    Red Caption
+                                </th>
+                                <th>
+                                   Image
+                                </th>
+                                <th>
+                                    Location
+                                </th>
+                                <th>
+                                    Status
+                                </th>
+                                
+
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.WhiteCaption)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.RedCaption)
+                                    </td>
+                                                                    
+                                    <td>
+                                        <a href="@Html.DisplayFor(modelItem => item.ImagePath)"> <img src="@Html.DisplayFor(modelItem => item.ImagePath)" class=" img_animate" style="width:100px;height:100px;" /></a>
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Location)
+                                    </td>
+                                    <td>
+                                                    <div class="checkbox">
+                                                        @Html.EditorFor(modelItem => item.Status)
+                                                </div>
+                                        </td>
+                                    <td>
+                                      
+                                        <button type="submit" class="btn btn-block">@Html.ActionLink("Edit", "Edit", new { id = item.SliderID })</button>
+                                        <button type="submit" class="btn btn-block">@Html.ActionLink("Delete", "Delete", new { id = item.SliderID })</button>
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                    @section scripts {
+                        <script>
+                            $(function () {
+                                $('#tblRecord').DataTable();
+                            });
+                        </script>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title> @ViewBag.Title | FYP Portal </title>
+    <link rel="shortcut icon" href="~/Content/img/logo.png" type="image/x-icon">
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <!-- Bootstrap 3.3.7 -->
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,400italic,700,800' rel='stylesheet' type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Raleway:300,200,100' rel='stylesheet' type='text/css'>
+    <!-- Bootstrap core CSS -->
+    <link href="~/Content/component/bootstrap/dist/css/bootstrap.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/Content/cleanzone/fonts/font-awesome-4/css/font-awesome.min.css">
+    <!-- Custom styles for this template -->
+    <link href="~/Content/cleanzone/css/style.css" rel="stylesheet" />	
+</head>
+<body class="texture" style="background:url(/Content/img/bg/login_bg.jpeg);background-size:cover;background-position:center center;background-attachment:fixed;">
+    @*<body style="background-image:url(/Content/img/light-green-backgrounds.jpg);background-size:cover;background-position:center center;background-attachment:fixed;">*@
+    
+    
+        
+        <!-- /.login-logo -->
+        @RenderBody()
+        <!-- /.login-box-body -->
+    <!-- /.login-box -->
+    <script src="~/Content/component/jquery.js"></script>
+    <script type="text/javascript" src="~/Content/component/behaviour/general.js"></script>
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="~/Content/component/behaviour/voice-commands.js"></script>
+    <script src="~/Content/component/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="~/Content/component/jquery.flot/jquery.flot.js"></script>
+    <script type="text/javascript" src="~/Content/component/jquery.flot/jquery.flot.pie.js"></script>
+    <script type="text/javascript" src="~/Content/component/jquery.flot/jquery.flot.resize.js"></script>
+    <script type="text/javascript" src="~/Content/component/jquery.flot/jquery.flot.labels.js"></script>
+    <script>
+        $(function () {
+            $('input').iCheck({
+                checkboxClass: 'icheckbox_square-blue',
+                radioClass: 'iradio_square-blue',
+                increaseArea: '20%' /* optional */
+            });
+        });
+
+        $("#passwordfield").on("keyup", function () {
+            if ($("#passwordfield").val != "")
+                $(".glyphicon-eye-open").show();
+            else
+                $(".glyphicon-eye-open").hide();
+        });
+        $(".glyphicon-eye-open").mousedown(function () {
+            $("#passwordfield").attr('type', 'text');
+        }).mouseup(function () {
+            $("#passwordfield").attr('type', 'password');
+        }).mouseout(function () {
+            $("#passwordfield").attr('type', 'password');
+        });
+    </script>
+  
+
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+﻿@model FYP_Portal.Models.EvaluatorsList
+
+@{
+    ViewBag.Title = "FinalEvaluators";
+    Layout = "~/Views/Shared/_LayoutStudent.cshtml";
+}
+
+<div class="page-head">
+    <h2>Evaluation Time</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Evaluators Detail</a></li>
+        <li class="active">Final</li>
+    </ol>
+    <h3> @Html.ValidationSummary(true) </h3>
+</div>
+@if (Model != null)
+{
+
+<div class="cl-mcont">
+    <div class="row">
+        <div class="col-sm-9 col-md-9">
+            <div class="block-flat">
+                <div class="header">
+                    <h3>Your Final Evaluators</h3>
+                </div>
+                <div class="content">
+                    <table class="no-border">
+                        <thead class="no-border">
+                            <tr>
+                                <th style="width:40%;">Title</th>
+                                <th class="text-right">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody class="no-border-y">
+                            <tr>
+                                <td style="width:30%;">Group Name</td>
+                                <td class="text-right">@Html.DisplayFor(model => model.StudentGroup.GroupName)</td>
+                            </tr>
+                            <tr>
+                                <td style="width:30%;">Group Members</td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(model => model.StudentGroup.Student1.User.FullName)
+                                    <br />@Html.DisplayFor(model => model.StudentGroup.Student2.User.FullName)
+                                    <br />@Html.DisplayFor(model => model.StudentGroup.Student3.User.FullName)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width:30%;">Selected Supervisor</td>
+                                <td class="text-right">@Html.DisplayFor(model => model.StudentGroup.User.FullName)</td>
+                            </tr>
+                            <tr>
+                                <td style="width:30%;">Group Evaluation Time</td>
+                                <td class="text-right">@Html.DisplayFor(model => model.EvaluataionTime)</td>
+                            </tr>
+                            <tr>
+                                <td style="width:30%;">Group Evaluators</td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(model => model.User1.FullName)
+                                <br />@Html.DisplayFor(model => model.User2.FullName)
+                            </td>
+                        </tr>
+                        <tr></tr>
+                    </tbody>
+                </table>
+            </div>
+            <br />
+        </div>
+    </div>
+</div>
+</div>
+}

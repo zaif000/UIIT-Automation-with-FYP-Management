@@ -1,0 +1,20 @@
+﻿@model IEnumerable<FYP_Portal.Models.User>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdministrator.cshtml";
+}
+
+<section class="content-header">
+  
+</section>
+<!-- Main content -->
+<section class="content">
+    <!-- Small boxes (Stat box) -->
+    <div class="stats_bar">
+        @{Html.RenderAction("SupervisorGroup", "Coordinator");}
+
+    </div>
+    <!-- /.row -->
+
+</section> 

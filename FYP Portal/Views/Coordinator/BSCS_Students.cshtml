@@ -1,0 +1,113 @@
+﻿@model IEnumerable<FYP_Portal.Models.Student>
+
+@{
+    ViewBag.Title = "BSCS_Students";
+    Layout = "~/Views/Shared/_LayoutCoordinator.cshtml";
+}
+
+<div class="page-head">
+    <h2>Students</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Degree</a></li>
+        <li class="active">BSCS</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="block-flat">
+                <div class="header">
+                    <h3> BSCS Students</h3>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="tblRecord">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Registration#
+                                    </th>
+                                    <th>
+                                        Full Name
+                                    </th>
+                                    <th>
+                                        Gender
+                                    </th>
+                                    <th>
+                                        Father Name
+                                    </th>
+                                    <th>
+                                        Phone
+                                    </th>
+                                    <th>
+                                        Email
+                                    </th>
+                                    <th>
+                                        Address
+                                    </th>
+                                    <th>
+                                        Shift
+                                    </th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Registration)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.FullName)
+                                        </td>
+                                        <td>
+                                            @if (item.User.Gender == true)
+                                            {
+                                                <span>Male</span>
+                                            }
+                                            else if (item.User.Gender == false)
+                                            {
+                                                <span>Female</span>
+                                            }
+                                            else
+                                            {
+                                                <span> </span>
+                                            }
+
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.FatherName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.Phone)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.Email)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.Address)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Shift.ShiftName)
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @section scripts {
+                            <script>
+                                $(function () {
+                                    $('#tblRecord').DataTable()
+                                });
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

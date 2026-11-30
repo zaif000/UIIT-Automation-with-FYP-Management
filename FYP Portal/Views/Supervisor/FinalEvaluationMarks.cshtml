@@ -1,0 +1,183 @@
+﻿@model FYP_Portal.ViewModels.EvaluationMarksVM
+
+@{
+    ViewBag.Title = "FinalEvaluationMarks";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-head">
+    <h2>Evaluation Marks</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Marks</a></li>
+        <li class="active">Final</li>
+    </ol>
+</div>
+<section>
+    <div class="cl-mcont">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="block-flat">
+                <div class="header">
+                    <h3>Select Group</h3>
+                </div>
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="content">
+
+                    @if (ViewBag.Groups != null)
+                    {
+                        <div class="form-group">
+                            <label> Group Name</label>
+                            @Html.DropDownListFor(model => model.Evaluator.GroupId, ViewBag.Groups as SelectList, "-- Select Your Group --", htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Evaluator.GroupId, "", new { @class = "text-danger" })
+                        </div>
+                    }
+                    <div id="marksDetail" hidden>
+                        <div class="form-group">
+                            <label id="mem1Name"> </label>
+                            <input type="text" id="mem1Marks" class="form-control" placeholder="Enter Marks" />
+                        </div>
+                        <div class="form-group">
+                            <label id="mem2Name"> </label>
+                            <input type="text" id="mem2Marks" class="form-control" placeholder="Enter Marks" />
+                        </div>
+                        <div class="form-group">
+                            <label id="mem3Name"> </label>
+                            <input type="text" id="mem3Marks" class="form-control" placeholder="Enter Marks" />
+                        </div>
+                        <button type="button" id="btnSave" class="btn btn-primary">Submit Marks</button>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+    </div>
+    @section Scripts{
+        <script type="text/javascript">
+        $(document).ready(function () {
+            var groupData = null;
+            var evaluatorDetail = null;
+            var marks=[];
+            $("#Evaluator_GroupId").change(function () {
+
+                GetEvaluator();
+                GetGroupDetail();
+
+            });
+
+            $('#btnSave').click(function () {
+                var currentdate = new Date();
+                //Validation/
+                if ($('#mem1Marks').val().trim() == "") {
+                    alert('Member 1 marks Required');
+                    return;
+                }
+                if ($('#mem2Marks').val().trim() == "") {
+                    alert('Member 2 marks Required');
+                    return;
+                }
+
+                if ($('#mem3Marks').val().trim() == "") {
+                    alert('Member 3 marks Required');
+                    return;
+                }
+                var userId = '@Session["UserId"]';
+                if (evaluatorDetail.Evaluator1 == userId) {
+                marks = [{
+                        Evaluator1Marks: $('#mem1Marks').val().trim(),
+                        EvaluationId: evaluatorDetail.EvaluationId,
+                        StudentId: groupData.Student1.StudentId,
+                        GroupId: groupData.GroupId,
+                        TermId: 2
+                },
+                    {
+                        Evaluator1Marks: $('#mem2Marks').val().trim(),
+                        EvaluationId: evaluatorDetail.EvaluationId,
+                        StudentId: groupData.Student2.StudentId,
+                        GroupId: groupData.GroupId,
+                        TermId: 2
+                    },
+                    {
+                        Evaluator1Marks: $('#mem3Marks').val().trim(),
+                        EvaluationId: evaluatorDetail.EvaluationId,
+                        StudentId: groupData.Student3.StudentId,
+                        GroupId: groupData.GroupId,
+                        TermId: 2
+                }];
+                }
+
+                if (evaluatorDetail.Evaluator2 == userId) {
+                    marks = [{
+                        Evaluator2Marks: $('#mem1Marks').val().trim(),
+                        EvaluationId : evaluatorDetail.EvaluationId,
+                        StudentId: groupData.Student1.StudentId,
+                        GroupId: groupData.GroupId,
+                        TermId: 2
+                    },
+                    {
+                        Evaluator2Marks: $('#mem2Marks').val().trim(),
+                        EvaluationId: evaluatorDetail.EvaluationId,
+                        StudentId: groupData.Student2.StudentId,
+                        GroupId: groupData.GroupId,
+                        TermId: 2
+                    },
+                    {
+                        Evaluator2Marks: $('#mem3Marks').val().trim(),
+                        EvaluationId: evaluatorDetail.EvaluationId,
+                        StudentId: groupData.Student3.StudentId,
+                        GroupId: groupData.GroupId,
+                        TermId: 2
+                    }];
+                }
+
+                marks = JSON.stringify({ 'marks': marks });
+                $.ajax({
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    type: "POST",
+                    url: '/Supervisor/AddEvaluationMarks',
+                    data: marks,
+                    success: function (data) {
+                        if (data.status) {
+                            //Refresh the calender
+                            alert('Marks Assigned Successfully');
+                        }
+                    },
+                    error: function () {
+                        alert('Failed');
+                    }
+                })
+                // call function for submit data to the server
+            });
+
+            function GetEvaluator() {
+
+                $.get("/Supervisor/FinalEvaluatorDetail", { GroupId: $("#Evaluator_GroupId").val() }, function (data) {
+
+                    evaluatorDetail = data;
+
+                });
+            }
+
+            function GetGroupDetail() {
+                $('#mem1Name').empty();
+                $('#mem2Name').empty();
+                $('#mem3Name').empty();
+                $.get("/Supervisor/GroupsData", { GroupId: $("#Evaluator_GroupId").val() }, function (data) {
+                    $("#marksDetail").show();
+
+                    $('#mem1Name').append('<p>' + data.Student1.User.FullName + '</p>');
+                    $('#mem2Name').append('<p>' + data.Student2.User.FullName + '</p>');
+                    $('#mem3Name').append('<p>' + data.Student3.User.FullName + '</p>');
+                    groupData = data;
+
+                });
+            }
+        });
+        </script>
+    }
+</section>

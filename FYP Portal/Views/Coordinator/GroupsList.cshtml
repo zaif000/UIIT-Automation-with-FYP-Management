@@ -1,0 +1,126 @@
+﻿@model IEnumerable<FYP_Portal.Models.StudentGroup>
+
+@{
+    ViewBag.Title = "GroupsList";
+    Layout = "~/Views/Shared/_LayoutCoordinator.cshtml";
+}
+
+<div class="page-head">
+    <h2>Group</h2>
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Group</a></li>
+        <li class="active">Accepted</li>
+    </ol>
+</div>
+<div class="cl-mcont">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="block-flat">
+                <div class="header">
+                    <h3> Accepted Groups</h3>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <div id="dvContents">
+                            <table class="table table-bordered" id="tblRecord">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            Group Name
+                                        </th>
+                                        <th>
+                                            Member 1
+                                        </th>
+                                        <th>
+                                            Member 2
+                                        </th>
+                                        <th>
+                                            Member 3
+                                        </th>
+                                        <th>
+                                            Supervisor Name
+                                        </th>
+                                        <th>
+                                            Degree Title
+                                        </th>
+                                        <th>
+                                            Shift
+                                        </th>
+                                        <th>
+                                            Request By
+                                        </th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.GroupName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student1.User.FullName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student2.User.FullName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student3.User.FullName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.User.FullName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student.Degree.DegreeName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student.Shift.ShiftName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Student.User.FullName)
+                                            </td>
+                                        </tr>
+
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        @section scripts {
+                            <script>
+                                $(function () {
+                                    $('#tblRecord').DataTable()
+                                });
+                            </script>
+                            <script>
+
+                                function PrintDiv() {
+                                    var divElements = document.getElementById("dvContents").innerHTML;
+                                    //Get the HTML of whole page
+                                    var oldPage = document.body.innerHTML;
+
+                                    //Reset the page's HTML with div's HTML only
+                                    document.body.innerHTML =
+                                      "<html><head><title></title></head><body>" +
+                                      divElements + "</body>";
+
+                                    //Print Page
+                                    window.print();
+
+                                    //Restore orignal HTML
+                                    document.body.innerHTML = oldPage;
+
+
+                                }
+
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="PrintDiv()"> Print </button>
+</div>
